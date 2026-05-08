@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Quiz</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Quiz Questions</h1>
+
+    <form action="/result" method="get">
+
+        <div th:each="q : ${questions}" class="question-box">
+
+            <h3 th:text="${q.questionTitle}"></h3>
+
+            <label>
+                <input type="radio"
+                       th:name="'answer' + ${q.id}"
+                       th:value="${q.optionA}">
+                <span th:text="${q.optionA}"></span>
+            </label>
+            <br>
+
+            <label>
+                <input type="radio"
+                       th:name="'answer' + ${q.id}"
+                       th:value="${q.optionB}">
+                <span th:text="${q.optionB}"></span>
+            </label>
+            <br>
+
+            <label>
+                <input type="radio"
+                       th:name="'answer' + ${q.id}"
+                       th:value="${q.optionC}">
+                <span th:text="${q.optionC}"></span>
+            </label>
+            <br>
+
+            <label>
+                <input type="radio"
+                       th:name="'answer' + ${q.id}"
+                       th:value="${q.optionD}">
+                <span th:text="${q.optionD}"></span>
+            </label>
+
+            <br><br>
+
+        </div>
+
+        <button type="submit">Submit Quiz</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

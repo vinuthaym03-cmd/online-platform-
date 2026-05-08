@@ -1,0 +1,15 @@
+package com.example.quiz123;
+
+
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.boot.autoconfigure.security.servlet.SecurityAutoConfiguration;
+
+@SpringBootApplication(exclude = {SecurityAutoConfiguration.class})
+public class Quiz123Application {
+
+    public static void main(String[] args) {
+        SpringApplication.run(Quiz123Application.class, args);
+    }
+}
